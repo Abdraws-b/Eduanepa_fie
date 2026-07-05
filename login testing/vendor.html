@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduanePa Fie | Vendor Portal</title>
+    <link rel="stylesheet" href="vendor-style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>EduanePa<span>Fie </span> | Vendor Portal</h1>
+        <button id="vendor-logout">Logout</button>
+    </header>
+
+    <main>
+        <div class="welcome-card">
+            <h2 id="vendor-greeting">Welcome back, Loading...</h2>
+            <p id="vendor-email">Checking verified vendor account details...</p>
+        </div>
+
+        <section class="dashboard-section">
+            <h2>List a New Product</h2>
+            <form id="vendor-product-form"
+                style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; align-items: start;">
+
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="text" id="v-prod-name" placeholder="Product Name (e.g., Smoked Mackerel)" required
+                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;" />
+
+                    <input type="number" id="v-prod-price" placeholder="Price (GHS)" step="0.01" required
+                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;" />
+
+                    <select id="v-prod-category" required
+                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: white;">
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="dry_foods">Dry Foods</option>
+                        <option value="livestock">Livestock</option>
+                        <option value="processed_foods">Processed Foods</option>
+                        <option value="oils_butters">Oils and Butters</option>
+                        <option value="branded_products">Branded Products</option>
+                        <option value="natural_spices">Natural_spices</option>
+                    </select>
+
+                    <input type="number" id="v-prod-quantity" placeholder="Quantity in Stock" required
+                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;" />
+
+                    <input type="text" id="v-prod-image-url" placeholder="Image URL (https://...)" required
+                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;" />
+
+                    <button type="submit" id="v-submit-btn"
+                        style="padding: 14px; background-color: var(--accent-brown); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                        Add Product to Shop
+                    </button>
+                </div>
+
+                <div id="v-preview-container"
+                    style="width: 100%; height: 100%; min-height: 340px; border: 2px dashed var(--border-color); border-radius: 12px; display: flex; align-items: center; justify-content: center; background-color: #f9f9f9; overflow: hidden; position: relative;">
+                    <span id="v-preview-placeholder"
+                        style="color: var(--text-muted); text-align: center; padding: 20px;">
+                        Image Preview Will Appear Here
+                    </span>
+                    <img id="v-preview-img" src=""
+                        style="display: none; width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+            </form>
+        </section>
+
+
+        <section class="dashboard-section" style="margin-top: 30px;">
+            <h2>Your Live Inventory <span class="status-badge"
+                    style="background: var(--accent-brown); color: white;">Manage Stock</span></h2>
+            <div class="table-responsive">
+                <table id="vendor-inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price (GHS)</th>
+                            <th>Current Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vendor-inventory-body">
+                        <tr>
+                            <td colspan="6" class="empty-state">Loading your inventory...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <div class="analytics-grid">
+            <div class="stat-card">
+                <h3>Pending Items to Fulfill</h3>
+                <p id="vendor-pending-count">0</p>
+            </div>
+            <div class="stat-card earnings-card">
+                <h3>Unpaid Earnings (Your 85% Share)</h3>
+                <p id="vendor-unpaid-earnings">GHS 0.00</p>
+            </div>
+        </div>
+
+        <section class="dashboard-section">
+            <h2>Pending Items to Package <span class="status-badge active-req">Active Requirements</span></h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Product Detail</th>
+                                <th>Net Share (85%)</th>
+                                <th>Logistics Partner</th>
+                                <th>Package Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                    </thead>
+                    <tbody id="vendor-pending-body">
+                        <tr>
+                            <td colspan="7" class="empty-state">No pending items to pack right now.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Your Payout History</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date Disbursed</th>
+                            <th>Transaction Reference</th>
+                            <th>Amount Credited</th>
+                            <th>Order Volume</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vendor-payouts-body">
+                        <tr>
+                            <td colspan="4" class="empty-state">No payout history found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+
+        <div id="pickup-modal" class="modal"
+            style="display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px);">
+            <div
+                style="background-color: #fff; margin: 12% auto; padding: 30px; border-radius: 12px; max-width: 400px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-left: 8px solid #bfa17f;">
+                <div id="pickup-icon" style="font-size: 50px; margin-bottom: 10px;">📦</div>
+                <h2 id="pickup-title" style="color: #3c2f2a; margin-bottom: 8px; font-family: 'Inter', sans-serif;">
+                    Confirm Hand-off</h2>
+                <p id="pickup-text" style="color: #7d7571; font-size: 0.95rem; margin-bottom: 25px;">Please verify the
+                    driver's identity before proceeding.</p>
+
+                <div id="pickup-confirm-actions" style="display: none; gap: 10px;">
+                    <button id="pickup-cancel-btn"
+                        style="flex: 1; padding: 12px; background: #f5f5f5; color: #333; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Cancel</button>
+                    <button id="pickup-proceed-btn"
+                        style="flex: 1; padding: 12px; background: #3c2f2a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Confirm
+                        Pickup</button>
+                </div>
+
+                <button id="pickup-close-btn"
+                    style="display: none; width: 100%; padding: 12px; background: #3c2f2a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                    Done
+                </button>
+            </div>
+        </div>
+
+
+        <div id="inv-action-modal" class="modal"
+            style="display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px);">
+            <div
+                style="background-color: #fff; margin: 12% auto; padding: 30px; border-radius: 12px; max-width: 400px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-top: 6px solid #3c2f2a;">
+                <div id="inv-icon" style="font-size: 50px; margin-bottom: 10px;">📝</div>
+                <h2 id="inv-title" style="color: #3c2f2a; margin-bottom: 8px;">Product Update</h2>
+                <p id="inv-text" style="color: #7d7571; font-size: 0.95rem; margin-bottom: 25px;">Ready to save these
+                    changes?</p>
+
+                <div id="inv-confirm-actions" style="display: none; gap: 10px;">
+                    <button id="inv-cancel-btn"
+                        style="flex: 1; padding: 12px; background: #eee; color: #333; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Cancel</button>
+                    <button id="inv-proceed-btn"
+                        style="flex: 1; padding: 12px; background: #3c2f2a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Confirm</button>
+                </div>
+
+                <button id="inv-close-btn"
+                    style="display: none; width: 100%; padding: 12px; background: #3c2f2a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                    Close
+                </button>
+            </div>
+        </div>
+
+
+    </main>
+
+    <script type="module" src="vendor-logic.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduanePa Fie | Driver Portal</title>
+    <link rel="stylesheet" href="driver-style.css">
+</head>
+<body>
+    <header>
+        <h1>EduanePa<span>Fie</span> | Logistics</h1>
+        <button id="driver-logout">Logout</button>
+    </header>
+
+    <main style="padding: 20px;">
+        <div class="welcome-card">
+            <h2 id="driver-name">Loading...</h2>
+            <p>Assigned Deliveries</p>
+        </div>
+
+        <section id="assigned-orders-container">
+            </section>
+    </main>
+
+    <div id="verify-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title">Confirm Delivery</h2>
+            <p id="modal-text">Ask customer for the 6-digit security code.</p>
+            
+            <input type="text" id="security-code-input" class="code-input" placeholder="000000" maxlength="6">
+            
+            <div id="modal-actions" style="display: flex; gap: 10px;">
+                <button id="cancel-verify" style="flex:1; padding: 12px; background: #eee; border:none; border-radius: 8px; font-weight:600;">Back</button>
+                <button id="confirm-verify" style="flex:2; padding: 12px; background: #2e7d32; color:white; border:none; border-radius: 8px; font-weight:600;">Verify & Complete</button>
+            </div>
+            
+            <button id="close-modal" style="display:none; width:100%; padding: 12px; background: #1e1e1e; color:white; border:none; border-radius: 8px; font-weight:600;">
+                Return to List
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="driver-logic.js"></script>
+</body>
+</html>

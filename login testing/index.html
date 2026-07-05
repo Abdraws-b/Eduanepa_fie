@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB_OWNS IT | Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-box" id="signup-form">
+            <h1>Create Account</h1>
+            <div id="signup-message" class="message"></div>
+            <form>
+                <div class="input-group">
+                    <input type="text" id="firstName" placeholder="First Name" required>
+                    <input type="text" id="lastName" placeholder="Last Name" required>
+                </div>
+                <input type="email" id="reg-email" placeholder="Email" required>
+
+                <div class="password-field">
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                    <span class="toggle-password" id="toggleRegPassword">👁️</span>
+                </div>
+
+                <button type="button" id="btn-signup">Sign Up</button>
+            </form>
+            <p>Already have an account? <span class="toggle-link" onclick="toggleForm()">Login</span></p>
+            <p class="browse-prompt">Just looking? <a href="store.html" class="browse-link">Browse Products</a></p>
+        </div>
+
+        <div class="form-box" id="login-form" style="display: none;">
+            <h1>Welcome Back</h1>
+            <div id="login-message" class="message"></div>
+            <form>
+                <input type="email" id="log-email" placeholder="Email" required>
+
+                <div class="password-field">
+                    <input type="password" id="log-password" placeholder="Password" required>
+                    <span class="toggle-password" id="toggleLogPassword">👁️</span>
+                </div>
+
+                <button type="button" id="btn-login">Login</button>
+            </form>
+            <p>New here? <span class="toggle-link" onclick="toggleForm()">Create Account</span></p>
+            <p class="browse-prompt">Just looking? <a href="store.html" class="browse-link">Browse Products</a></p>
+        </div>
+    </div>
+
+
+    <div id="system-notification-overlay" class="sys-overlay" style="display:none;">
+        <div class="sys-alert-box">
+            <div id="sys-icon" class="sys-icon"></div>
+            <h3 id="sys-title">Message Title</h3>
+            <p id="sys-message">Detailed message goes here.</p>
+            <div class="sys-actions">
+                <button id="sys-btn-secondary" class="sys-btn secondary">Cancel</button>
+                <button id="sys-btn-primary" class="sys-btn primary">Okay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="global-toast-stack"></div>
+
+
+    <script src="/notifications.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+
+    <script>
+        // Form Toggle Logic
+        function toggleForm() {
+            const signup = document.getElementById('signup-form');
+            const login = document.getElementById('login-form');
+            if (signup.style.display === "none") {
+                signup.style.display = "block";
+                login.style.display = "none";
+            } else {
+                signup.style.display = "none";
+                login.style.display = "block";
+            }
+        }
+    </script>
+</body>
+
+</html>

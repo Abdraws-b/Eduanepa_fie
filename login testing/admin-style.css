@@ -1,0 +1,427 @@
+:root {
+  --admin-dark: #2c3e50;
+  --admin-light: #ecf0f1;
+  --admin-accent: #27ae60;
+  --admin-blue: #3498db;
+  --admin-text: #333;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  margin: 0;
+  color: var(--admin-text);
+}
+
+/* HEADER */
+header {
+  background-color: #0769aad2;
+  color: white;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* SECTIONS */
+main {
+  padding: 2rem 5%;
+}
+
+.admin-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2.5rem;
+}
+
+.admin-section h2 {
+  color: var(--admin-dark);
+  border-left: 5px solid var(--admin-blue);
+  padding-left: 15px;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+/* TABLE STYLING - FIXED SPACING */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.dashboard-table th {
+  background-color: #f8f9fa;
+  padding: 18px 15px; /* Increased vertical padding for clarity */
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #7f8c8d;
+  border-bottom: 2px solid #eee;
+}
+
+.dashboard-table td {
+  padding: 20px 15px; /* High padding to prevent elements being too close */
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 0.95rem;
+}
+
+/* FORM STYLING */
+.inventory-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+input,
+select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+#btn-add-product {
+  background-color: var(--admin-accent);
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* BADGES & BUTTONS */
+.role-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.role-badge.shopper {
+  background: #f0f3f5;
+  color: #6c757d;
+}
+.role-badge.admin {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.promote-btn {
+  background-color: var(--admin-blue);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.verified-text {
+  color: var(--admin-accent);
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* STATUS COLORS FOR ORDERS */
+.status-pending {
+  color: #f39c12;
+  font-weight: bold;
+}
+.status-processed {
+  color: var(--admin-accent);
+  font-weight: bold;
+}
+
+/* Inventory Table Specifics */
+.save-btn {
+  background-color: var(--admin-accent);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.process-btn {
+  background-color: var(--admin-blue);
+  border-radius: 5px;
+  border: none;
+  color: white;
+}
+
+.process-btn:hover {
+  cursor: pointer;
+  box-shadow: 2px 3px rgba(0, 0, 0, 0.248);
+}
+
+
+/* first on the dash board  */
+
+.analytics-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--admin-blue);
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--admin-dark);
+  margin: 0;
+}
+
+/* Add this to admin-style.css */
+.low-stock-alert {
+  border-left: 5px solid #e74c3c !important;
+  background-color: #fff6f6 !important;
+}
+
+.logistics-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* Door-to-door or Office Pickup as per proposal */
+.door-to-door {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+.office-pickup {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.vendor-tag {
+  font-size: 0.7rem;
+  color: #27ae60;
+  font-style: italic;
+}
+
+.price-options-wrapper {
+  max-height: 80px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.price-options-wrapper input {
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+  outline: none;
+}
+
+.price-options-wrapper input:focus {
+  border-color: #8e7355;
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+  main {
+    padding: 1rem 3%;
+  }
+
+  .analytics-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  #inventory-search,
+  #user-search,
+  #order-search {
+    width: 100% !important;
+  }
+
+  /* Stacked Table View */
+  .dashboard-table thead {
+    display: none;
+  } /* Hide headers on mobile */
+
+  .dashboard-table,
+  .dashboard-table tbody,
+  .dashboard-table tr,
+  .dashboard-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .dashboard-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .dashboard-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    border-bottom: 1px solid #f9f9f9;
+  }
+
+  .dashboard-table td::before {
+    content: attr(data-label); /* Uses the data-label we will add to HTML */
+    position: absolute;
+    left: 15px;
+    width: 45%;
+    font-weight: bold;
+    text-align: left;
+    color: #7f8c8d;
+  }
+}
+
+/* THIS ARE FOR THE OVERALL SYSTEM SHOWTOAST */
+
+.sys-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.sys-alert-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.3s cubic-bezier(0.17, 0.89, 0.32, 1.27);
+}
+
+.sys-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.sys-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 5px;
+}
+
+.sys-btn.primary {
+  background: #3c2f2a;
+  color: white;
+}
+.sys-btn.secondary {
+  background: #f0eeed;
+  color: #3c2f2a;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Professional Toast Stacking */
+.global-toast-stack {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column-reverse; /* Newest toast at the bottom */
+  gap: 10px;
+  pointer-events: none; /* Allows clicking through the container background */
+}
+
+.toast {
+  background: #3c2f2a; /* Your Brand Brown */
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: toastSlideUp 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.27);
+  min-width: 280px;
+  pointer-events: auto; /* Re-enable clicking for the toast itself */
+}
+
+@keyframes toastSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast.error {
+  background: #e74c3c;
+}
+.toast.success {
+  background: #2e7d32;
+}

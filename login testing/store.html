@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduanepa Fie Platform | AB_OWNS IT</title>
+    <link rel="stylesheet" href="store-style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <div class="logo-area">
+            <h1 class="brand-name">Eduanepa Fie</h1>
+            <span class="ab_tagline"> Healthy Foods made Accessible </span>
+        </div>
+
+        <div class="user-actions" style="display: flex; align-items: center; gap: 15px;">
+            <a href="#" id="track-orders-btn" class="auth-btn" style="display: none;">My Orders</a>
+
+            <a href="index.html" id="auth-trigger-btn" class="auth-btn">Login / Register</a>
+
+            <div class="cart-container" style="margin-left: 10px;">
+                <span class="cart-icon">🛒</span>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Selection</h3>
+            <button style="font-size: x-large;" id="close-cart">×</button>
+        </div>
+
+        <div id="cart-items-container">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-section">
+                <span>Total:</span>
+                <span id="cart-total">GHS 0.00</span>
+            </div>
+            <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+
+
+    <main class="store-container">
+
+
+        <section class="hero-carousel">
+            <div class="carousel-track">
+                <div class="hero-slide active">
+                    <img src="https://i1-e.pinimg.com/1200x/f6/8b/09/f68b0925a26b2f233e518b0fc30ca3c3.jpg"
+                        alt="Fresh Organic Market">
+                    <div class="hero-overlay">
+                        <div class="hero-content">
+                            <span class="hero-label">All Natural Products</span>
+                            <h1>Support Your Local Forge</h1>
+                            <p>Empowering local vendors while delivering the finest goods to your door.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-slide">
+                    <img src="https://i1-e.pinimg.com/1200x/97/31/02/973102b2429ee16287e6775a1497c22e.jpg"
+                        alt="Artisanal Crafts">
+                    <div class="hero-overlay">
+                        <div class="hero-content">
+                            <span class="hero-label">Quality</span>
+                            <h1>Healthy Living, Made Accessible</h1>
+                            <p>Bridging the gap between quality nutrition and your daily lifestyle</p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                 <div class="hero-slide active">
+                    <img src="https://i.pinimg.com/736x/9e/bf/44/9ebf448ab105147e0f12ee824d45b1a4.jpg"
+                        alt="Fresh Organic Market">
+                    <div class="hero-overlay">
+                        <div class="hero-content">
+                            <span class="hero-label">All Natural Products</span>
+                            <h1>Fresh and Healthy Veggies</h1>
+                            <p>Organic Market produced by methods that comply with the standards of farming.</p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot active"></span>
+            </div>
+        </section>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="all">All Items</button>
+            <button class="filter-btn" data-category="dry_foods">Dry Foods</button>
+            <button class="filter-btn" data-category="livestock">Livestock</button>
+            <button class="filter-btn" data-category="processed_foods">Processed Foods</button>
+            <button class="filter-btn" data-category="oils_butters">Oils & Butters</button>
+            <button class="filter-btn" data-category="branded_products">Branded Products</button>
+            <button class="filter-btn" data-category="oils">Oils</button>
+            <button class="filter-btn" data-category="natural_spices">Natural spices</button>
+            <button class="filter-btn" data-category="Fresh_vegetables">Fresh vegetables</button>
+        </div>
+
+        <div class="search-area">
+            <input type="text" id="product-search" placeholder="Search for products (e.g. Gari, Goat)...">
+            <button id="search-trigger">🔍 Search</button>
+        </div>
+
+        <h2 class="section-title">Available Goods</h2>
+
+        <div class="product-grid" id="masonry-grid">
+        </div>
+
+    </main>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-checkout">&times;</span>
+            <h2>Order Information</h2>
+            <form id="checkout-form">
+                <!-- Requirement: Customer Name -->
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="cust-name" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Requirement: Customer Address[cite: 3] -->
+                <div class="input-group">
+                    <label>Delivery Address</label>
+                    <input type="text" id="address" placeholder="e.g. 123 High Street, Accra" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="024 XXX XXXX" required>
+                </div>
+
+                <!-- Requirement: Delivery Service Office Pickup or Door-to-Door[cite: 3] -->
+                <div class="input-group">
+                    <label>Delivery Method</label>
+                    <select id="delivery-type" required>
+                        <option value="" disabled selected>Select Delivery Type</option>
+                        <option value="Office Pickup">Office Pickup</option>
+                        <option value="Door-to-Door">Door-to-Door Delivery</option>
+                    </select>
+                </div>
+
+                <!-- Requirement: Payment Options (Mobile Money, Card, etc.) -->
+                <div class="input-group">
+                    <label>Payment Method</label>
+                    <select id="payment-method" required>
+                        <option value="" disabled selected>Select Payment Option</option>
+                        <option value="Mobile Money">Mobile Money (MTN/Telecel/AT)</option>
+                        <option value="Credit Card">Credit Card / Debit Card</option>
+                        <option value="PayPal">PayPal</option>
+                    </select>
+                </div>
+
+                <div class="order-summary-box">
+                    <p>Items in Order: <span id="summary-count">0</span></p>
+                    <p>Total Amount: <span id="summary-total">GHS 0.00</span></p>
+                </div>
+                <button type="submit" class="place-order-btn">Confirm & Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="tracking-modal" class="modal">
+        <div class="modal-content" style="max-width: 700px; width: 95%;">
+            <span class="close-modal" id="close-tracking"
+                style="float: right; font-size: 28px; cursor: pointer;">&times;</span>
+            <h2 style="color: var(--earth-green); margin-bottom: 20px;">My Order History</h2>
+
+            <div id="tracking-loader" style="text-align: center; padding: 20px;">
+                <p>Fetching your order statuses...</p>
+            </div>
+
+            <div id="orders-list-container" style="max-height: 400px; overflow-y: auto; display: none;">
+            </div>
+        </div>
+    </div>
+
+
+    <div id="success-modal" class="modal"
+        style="display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px);">
+        <div
+            style="background-color: #fff; margin: 10% auto; padding: 30px; border-radius: 16px; max-width: 400px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 5px solid #2e7d32;">
+            <div style="font-size: 50px; color: #2e7d32; margin-bottom: 15px;">✓</div>
+            <h2 style="color: #3c2f2a; margin-bottom: 10px;">Order Successful!</h2>
+            <p style="color: #7d7571; font-size: 0.95rem; margin-bottom: 20px;">Your order has been placed and stock has
+                been reserved.</p>
+
+            <div
+                style="background: #fdfaf7; border: 1px dashed #bfa17f; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                <p
+                    style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: #8e7355; margin-bottom: 5px;">
+                    Security Handoff Code</p>
+                <h3 id="display-handoff-code"
+                    style="font-family: monospace; font-size: 1.8rem; color: #3c2f2a; margin: 0;">------</h3>
+            </div>
+
+            <button id="close-success-btn"
+                style="width: 100%; padding: 12px; background: #3c2f2a; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.3s;">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+
+
+    <div id="options-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 850px;">
+            <div id="modal-header-img" class="modal-header">
+                <button id="close-options-modal" class="close-btn">&times;</button>
+            </div>
+
+            <div class="modal-body" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px;">
+
+                <div>
+                    <h2 id="modal-product-name" style="margin-bottom: 5px;">Product Name</h2>
+                    <p class="modal-subtitle">Compare prices from different vendors:</p>
+
+                    <div id="modal-options-list" class="options-container" style="max-height: 400px;">
+                    </div>
+                </div>
+
+                <div
+                    style="background: #f9f7f5; padding: 20px; border-radius: 15px; display: flex; flex-direction: column; gap: 20px;">
+                    <div>
+                        <label style="display: block; font-weight: bold; margin-bottom: 10px; color: #3c2f2a;">Manual
+                            Quantity</label>
+                        <div class="manual-qty-wrapper"
+                            style="display: flex; align-items: center; background: white; border: 2px solid #e6e3e0; border-radius: 10px; overflow: hidden;">
+                            <button class="qty-adjust" id="modal-qty-minus"
+                                style="padding: 15px; border: none; background: none; cursor: pointer; font-size: 1.2rem;">-</button>
+                            <input type="number" id="modal-manual-qty" value="1" min="1"
+                                style="width: 100%; text-align: center; border: none; font-weight: bold; font-size: 1.1rem; outline: none;">
+                            <button class="qty-adjust" id="modal-qty-plus"
+                                style="padding: 15px; border: none; background: none; cursor: pointer; font-size: 1.2rem;">+</button>
+                        </div>
+                        <p style="font-size: 0.75rem; color: #95a5a6; margin-top: 8px;">Enter custom amount if bulk
+                            options don't suit you.</p>
+                    </div>
+
+                    <div class="modal-footer"
+                        style="flex-direction: column; align-items: flex-start; border: none; padding: 0;">
+                        <div class="price-display" style="margin-bottom: 15px;">
+                            <span class="price-label">Subtotal</span>
+                            <span id="modal-total-price" class="price-amount">GHS 0.00</span>
+                        </div>
+                        <button id="confirm-add-to-cart" class="add-to-cart-btn" style="width: 100%;">Add to
+                            Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div id="system-notification-overlay" class="sys-overlay" style="display:none;">
+        <div class="sys-alert-box">
+            <div id="sys-icon" class="sys-icon"></div>
+            <h3 id="sys-title">Message Title</h3>
+            <p id="sys-message">Detailed message goes here.</p>
+            <div class="sys-actions">
+                <button id="sys-btn-secondary" class="sys-btn secondary">Cancel</button>
+                <button id="sys-btn-primary" class="sys-btn primary">Okay</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast-container" class="global-toast-stack"></div>
+
+
+    <script src="/notifications.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="store-logic.js"></script>
+</body>
+
+</html>
